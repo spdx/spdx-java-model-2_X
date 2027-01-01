@@ -199,7 +199,6 @@ public abstract class SpdxItem extends SpdxElement {
 		} catch (InvalidSPDXAnalysisException e) {
 			retval.add("Error getting license information from files: "+e.getMessage());
 		}
-		addNameToWarnings(retval);
 		return retval;
 	}
 }
