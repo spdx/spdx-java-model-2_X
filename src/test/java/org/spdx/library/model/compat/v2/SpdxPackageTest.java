@@ -202,6 +202,25 @@ public class SpdxPackageTest extends TestCase {
 		super.tearDown();
 	}
 
+	public void testConcludedLicenseWarningIncludesFileName() throws InvalidSPDXAnalysisException {
+		LICENSE1.setExtractedText("");
+
+		List<String> warnings = FILE1.verify();
+		assertEquals(1, warnings.size());
+		assertEquals("Missing required license text for LicenseRef-1 in FileName1", warnings.get(0));
+	}
+
+	public void testRelationshipWarningIncludesNameOnce() throws InvalidSPDXAnalysisException {
+		FILE2.setStrict(false);
+		FILE2.getChecksums().clear();
+		FILE1.getRelationships().add(gmo.createRelationship(FILE2, RelationshipType.DEPENDS_ON, null));
+
+		List<String> warnings = FILE1.verify();
+		assertEquals(1, warnings.size());
+		assertEquals("Relationship error: Missing required SHA1 hashcode value for FileName2 in FileName1",
+				warnings.get(0));
+	}
+
 	/**
 	 * Test method for {@link org.spdx.library.model.compat.v2.compat.v2.SpdxPackage#verify()}.
 	 * @throws InvalidSPDXAnalysisException 
