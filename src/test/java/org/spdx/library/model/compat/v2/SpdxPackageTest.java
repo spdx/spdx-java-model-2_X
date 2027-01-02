@@ -202,6 +202,14 @@ public class SpdxPackageTest extends TestCase {
 		super.tearDown();
 	}
 
+	public void testConcludedLicenseWarningIncludesFileName() throws InvalidSPDXAnalysisException {
+		LICENSE1.setExtractedText("");
+
+		List<String> warnings = FILE1.verify();
+		assertEquals(1, warnings.size());
+		assertEquals("Missing required license text for LicenseRef-1 in FileName1", warnings.get(0));
+	}
+
 	public void testRelationshipWarningIncludesNameOnce() throws InvalidSPDXAnalysisException {
 		FILE2.setStrict(false);
 		FILE2.getChecksums().clear();

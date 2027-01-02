@@ -179,7 +179,7 @@ public abstract class SpdxItem extends SpdxElement {
 					retval.add("Missing required concluded license for "+name);
 				}
 			} else {
-				retval.addAll(concluded.get().verify(verifiedIds, specVersion));
+				retval.addAll(addNameToWarnings(concluded.get().verify(verifiedIds, specVersion)));
 			}
 		} catch (InvalidSPDXAnalysisException e) {
 			retval.add("Error getting license concluded: "+e.getMessage());
